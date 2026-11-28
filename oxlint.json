@@ -1,0 +1,76 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Every oxlint rule, type-aware included, held at zero findings.
+  // Each rule switched off below says why: it fights another rule, or it can't apply to this code.
+  "options": { "typeAware": true },
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "jsx-a11y",
+    "jsdoc",
+    "promise",
+    "node",
+    "react",
+    "react-perf",
+    "vitest"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error",
+    "style": "error",
+    "pedantic": "error",
+    "restriction": "error",
+    "nursery": "error"
+  },
+  "rules": {
+    // No React import is needed with the automatic JSX runtime.
+    "react/react-in-jsx-scope": "off",
+    // Old-browser bans that clash with prefer-optional-chain and require-await.
+    "oxc/no-async-await": "off",
+    "oxc/no-optional-chaining": "off",
+    "oxc/no-rest-spread-properties": "off",
+    // These two fight import/no-default-export, and named exports are the rule here.
+    "import/no-named-export": "off",
+    "import/prefer-default-export": "off",
+    // With no-undefined on, this leaves no way to say "nothing".
+    "unicorn/no-null": "off",
+    // Playwright's and Node's types can't be made deeply readonly.
+    "typescript/prefer-readonly-parameter-types": "off",
+    // The compiler already catches unknown names, and this rule can't see types.
+    "eslint/no-undef": "off",
+    // Clashes with no-ternary, which is on.
+    "unicorn/prefer-ternary": "off",
+    // Tests import from vitest explicitly, so this clashes with vitest/prefer-importing-vitest-globals.
+    "vitest/no-importing-vitest-globals": "off",
+    // A describe takes the function itself as its title (prefer-describe-function-title).
+    "vitest/valid-title": ["error", { "ignoreTypeOfDescribeName": true }],
+    // one-var keeps a scope's consts in one declaration, where sorting them alphabetically
+    // could move a value above the one it depends on, or swap awaited steps.
+    "eslint/sort-vars": "off",
+    // typescript/consistent-type-specifier-style wants types in their own `import type`,
+    // so a module that provides a type and a value is imported twice.
+    "eslint/no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }]
+  },
+  "overrides": [
+    {
+      // This code runs on Node.
+      "files": ["**/*"],
+      "rules": { "import/no-nodejs-modules": "off" }
+    },
+    {
+      // Config files are default exports, because that is where vitest and other tools look.
+      "files": ["*.config.ts"],
+      "rules": { "import/no-default-export": "off" }
+    },
+    {
+      // vitest/prefer-expect-assertions and vitest/require-test-timeout take plain number literals.
+      "files": ["**/*.test.ts"],
+      "rules": { "eslint/no-magic-numbers": "off" }
+    }
+  ],
+  "ignorePatterns": ["**/*.gen.ts", "**/dist/**", "**/node_modules/**"]
+}

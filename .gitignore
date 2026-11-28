@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+# What the example films: the runs, their assets and the renders.
+example/.quentin/

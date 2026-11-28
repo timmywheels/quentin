@@ -1,0 +1,21 @@
+{
+  // What `pnpm build` compiles into dist/ for npm: the source without its tests and fixtures.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.fixture.ts",
+    "src/**/*.media.ts",
+    "src/core/run-fixture.ts",
+    "src/passes/look-fixture.ts",
+    "src/formats/examples/**"
+  ]
+}

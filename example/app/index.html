@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customers</title>
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">A</span>Acme</span>
+    </header>
+
+    <main class="page">
+      <section id="list" class="view">
+        <div class="page-head">
+          <h1>Customers</h1>
+          <button type="button" id="add" class="button primary">Add customer</button>
+        </div>
+
+        <p id="status" class="status" role="status"></p>
+
+        <div class="card">
+          <table class="customers">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Phone</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="empty" class="empty" hidden>No customers yet.</p>
+        </div>
+
+        <!-- On the left, away from where the form's Save button was, so a cursor resting after Save never sits on it. -->
+        <div class="page-foot">
+          <button type="button" id="delete-all" class="button danger">Delete all customers</button>
+          <a href="?reset=1" class="quiet-link">Reset</a>
+        </div>
+      </section>
+
+      <section id="new" class="view" hidden>
+        <form id="form" class="card form" novalidate>
+          <h1>New customer</h1>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="off" />
+          </div>
+
+          <p id="error" class="error" role="alert"></p>
+
+          <div class="form-actions">
+            <button type="button" id="cancel" class="button secondary">Cancel</button>
+            <button type="submit" class="button primary">Save</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

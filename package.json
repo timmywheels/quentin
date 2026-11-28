@@ -1,0 +1,148 @@
+{
+  "name": "quentin",
+  "version": "0.1.0",
+  "description": "An agent uses your product, and Quentin turns what it did into a narrated film. A compiler, not a camera.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/timmywheels/quentin.git"
+  },
+  "homepage": "https://github.com/timmywheels/quentin#readme",
+  "bugs": {
+    "url": "https://github.com/timmywheels/quentin/issues"
+  },
+  "keywords": [
+    "demo",
+    "video",
+    "screencast",
+    "playwright",
+    "narration",
+    "agent",
+    "documentation"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.12.1",
+  "bin": {
+    "quentin": "./dist/cli/main.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "quentin-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./plugin": {
+      "quentin-source": "./src/plugin.ts",
+      "types": "./dist/plugin.d.ts",
+      "default": "./dist/plugin.js"
+    },
+    "./browser": {
+      "quentin-source": "./src/adapters/browser.ts",
+      "types": "./dist/adapters/browser.d.ts",
+      "default": "./dist/adapters/browser.js"
+    },
+    "./phone": {
+      "quentin-source": "./src/adapters/phone.ts",
+      "types": "./dist/adapters/phone.d.ts",
+      "default": "./dist/adapters/phone.js"
+    },
+    "./ffmpeg": {
+      "quentin-source": "./src/renderers/ffmpeg.ts",
+      "types": "./dist/renderers/ffmpeg.d.ts",
+      "default": "./dist/renderers/ffmpeg.js"
+    },
+    "./anthropic": {
+      "quentin-source": "./src/adapters/anthropic.ts",
+      "types": "./dist/adapters/anthropic.d.ts",
+      "default": "./dist/adapters/anthropic.js"
+    },
+    "./jev": {
+      "quentin-source": "./src/adapters/jev.ts",
+      "types": "./dist/adapters/jev.d.ts",
+      "default": "./dist/adapters/jev.js"
+    },
+    "./elevenlabs": {
+      "quentin-source": "./src/adapters/elevenlabs.ts",
+      "types": "./dist/adapters/elevenlabs.d.ts",
+      "default": "./dist/adapters/elevenlabs.js"
+    },
+    "./say": {
+      "quentin-source": "./src/adapters/say.ts",
+      "types": "./dist/adapters/say.d.ts",
+      "default": "./dist/adapters/say.js"
+    },
+    "./slack": {
+      "quentin-source": "./src/adapters/slack.ts",
+      "types": "./dist/adapters/slack.d.ts",
+      "default": "./dist/adapters/slack.js"
+    },
+    "./folder": {
+      "quentin-source": "./src/adapters/folder.ts",
+      "types": "./dist/adapters/folder.d.ts",
+      "default": "./dist/adapters/folder.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#example/*": "./example/*.ts",
+    "#*": {
+      "quentin-source": "./src/*.ts",
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.fixture.ts",
+    "!src/**/*.media.ts",
+    "!src/core/run-fixture.ts",
+    "!src/passes/look-fixture.ts",
+    "!src/formats/examples",
+    "!src/adapters/fixtures",
+    "README.md",
+    "DESIGN.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "prepack": "pnpm build",
+    "type-check": "tsc --noEmit",
+    "lint": "oxlint --config ./oxlint.json --max-warnings 0 .",
+    "test": "vitest run",
+    "test:media": "vitest run --config vitest.media.config.ts",
+    "quentin": "tsx --conditions=quentin-source src/cli/main.ts"
+  },
+  "dependencies": {
+    "tsx": "4.21.0"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.50.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "25.9.5",
+    "msw": "2.12.7",
+    "oxlint": "1.87.0",
+    "oxlint-tsgolint": "7.0.2004",
+    "playwright": "1.58.1",
+    "typescript": "7.0.2",
+    "vitest": "4.0.17"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
