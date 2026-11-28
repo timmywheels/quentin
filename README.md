@@ -6,6 +6,11 @@ is saved as a **Timeline**, and every film, caption file and written guide is
 built from that timeline. Change the words, the voice or the look and rebuild in
 seconds, without driving the app again.
 
+[![Quentin, filmed by Quentin: a 30-second narrated tour of this repository](docs/quentin-on-quentin.png)](docs/quentin-on-quentin.mp4)
+
+Quentin made this 30-second film of its own repository, with sound. The scenario is
+[`example/scenarios/quentin-on-quentin.ts`](example/scenarios/quentin-on-quentin.ts).
+
 ## Install
 
 You need Node 24 or later, pnpm, and an `ffmpeg` with libass on your path, for the captions. Homebrew's `ffmpeg` has none: `brew install ffmpeg-full`, then put `$(brew --prefix ffmpeg-full)/bin` first on your path.

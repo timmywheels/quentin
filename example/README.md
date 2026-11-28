@@ -32,6 +32,19 @@ and writes three files to `example/.quentin/add-customer/renders/`:
 | `scenarios/add-customer.ts` | Every step written down, with the line said as it happens |
 | `scenarios/add-customer-agent.ts` | The same task as a goal: the agent finds its own way |
 | `serve.ts` | Serves `app/` on a free port for each run |
+| `quentin-on-quentin.config.ts` | The README's film: Quentin's own GitHub repository, in a browser window |
+| `scenarios/quentin-on-quentin.ts` | Its steps, from the front page to `add-customer.ts` |
+
+## The README's film
+
+Quentin films its own repository on GitHub, so this one needs nothing served:
+
+```bash
+pnpm quentin film quentin-on-quentin --config example/quentin-on-quentin.config.ts
+```
+
+With `ELEVENLABS_API_KEY` set, Eric, a stock ElevenLabs voice, says the lines. Without
+the key, the Mac's `say` reads them.
 
 ## Change the words, not the run
 
