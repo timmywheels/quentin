@@ -6,7 +6,7 @@ is saved as a **Timeline**, and every film, caption file and written guide is
 built from that timeline. Change the words, the voice or the look and rebuild in
 seconds, without driving the app again.
 
-[![Quentin, filmed by Quentin: a 30-second narrated tour of this repository](docs/quentin-on-quentin.png)](https://cdn.jsdelivr.net/gh/timmywheels/quentin@main/docs/quentin-on-quentin.mp4)
+https://github.com/user-attachments/assets/dc6397be-8cda-47aa-8aa8-b527b80a0e36
 
 Quentin made this 30-second film of its own repository, with sound. The scenario is
 [`example/scenarios/quentin-on-quentin.ts`](example/scenarios/quentin-on-quentin.ts).
